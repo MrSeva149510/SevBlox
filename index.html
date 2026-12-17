@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="SevBlox — игровая платформа с мини-играми, профилем и поиском игр.">
+<meta name="theme-color" content="#10172b">
+<title>SevBlox — версия 1.1</title>
+<style>
+:root{--bg:#0b1020;--card:#151f36;--card2:#202d49;--txt:#f5f7ff;--muted:#aebbd3;--a:#795cff;--b:#21d6ce}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 80% 0,#26366b 0,transparent 36%),var(--bg);color:var(--txt);font:16px/1.5 system-ui,-apple-system,Arial,sans-serif}
+header{position:sticky;top:0;z-index:3;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px max(4vw,16px);background:#0b1020ed;border-bottom:1px solid #ffffff20;backdrop-filter:blur(10px)}
+.logo{font-size:25px;font-weight:950;letter-spacing:-1px}.logo span{color:var(--b)}nav{display:flex;gap:7px;flex-wrap:wrap}
+button{border:0;border-radius:12px;background:var(--card2);color:var(--txt);font:700 14px system-ui;padding:11px 15px;cursor:pointer;touch-action:manipulation}
+button:active{transform:scale(.98)}button.primary{background:linear-gradient(120deg,var(--a),#397fe9)}button:disabled{opacity:.5;cursor:not-allowed}
+main{width:min(1050px,92vw);margin:26px auto 60px}.hero{padding:34px;border-radius:25px;background:linear-gradient(120deg,#30236b,#174b67 75%,#12615f)}
+.kicker{font-size:12px;letter-spacing:2px;color:#a6fff6;font-weight:900}.hero h1{font-size:clamp(38px,8vw,64px);line-height:1.04;margin:9px 0}.hero p{color:#e0e8ff;max-width:560px}.actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:20px}
+.head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:30px 0 14px}.head h2{margin:0}.search,input{font:inherit}.search,input[type=text],input[type=password]{background:#0e172a;border:1px solid #ffffff2a;color:white;border-radius:11px;padding:11px 13px}.search{max-width:300px;width:100%}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:15px}.game,.panel{background:var(--card);border:1px solid #ffffff17;border-radius:18px;overflow:hidden}.cover{height:125px;display:grid;place-items:center;font-size:52px;background:linear-gradient(135deg,#3b2b77,#277d91)}.game:nth-child(2) .cover{background:linear-gradient(135deg,#263d2d,#8c7138)}.game:nth-child(3) .cover{background:linear-gradient(135deg,#4b265e,#b94e70)}.game:nth-child(4) .cover{background:linear-gradient(135deg,#193c69,#35a4a0)}.game:nth-child(5) .cover{background:linear-gradient(135deg,#5b3b25,#b88b43)}
+.gamebody{padding:15px}.game h3{margin:0 0 4px}.muted{color:var(--muted);font-size:14px}.game button{width:100%;margin-top:12px}
+.panel{padding:21px;margin-top:18px}.hidden{display:none!important}.panel h2{margin-top:0}.field{margin:12px 0}.field label{display:block;color:var(--muted);font-size:14px;margin-bottom:5px}.field input{width:100%}.note{background:#ffffff0b;padding:12px;border-radius:12px;color:#c5d0e4;font-size:13px;margin-top:14px}
+.profile{display:flex;gap:14px;align-items:center}.avatar{width:66px;height:66px;border-radius:20px;background:var(--b);color:#071322;display:grid;place-items:center;font-size:30px;font-weight:900}
+#toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:#263451;border:1px solid #ffffff30;padding:12px 18px;border-radius:14px;display:none;z-index:9;max-width:90vw;text-align:center}
+.maze{display:grid;grid-template-columns:repeat(5,minmax(42px,58px));gap:5px;justify-content:center;margin:18px auto}.cell{aspect-ratio:1;border-radius:8px;background:#273550;display:grid;place-items:center;font-size:23px}.wall{background:#0b1020}.player{background:#6552ce}.goal{background:#176a63}
+.controls{display:grid;grid-template-columns:repeat(3,55px);gap:6px;justify-content:center}.controls button{padding:12px}
+footer{text-align:center;color:var(--muted);padding:24px;border-top:1px solid #ffffff15;font-size:13px}
+@media(max-width:620px){header{align-items:flex-start;flex-direction:column}.hero{padding:26px 21px}.head{align-items:flex-start;flex-direction:column}.search{max-width:none}}
+</style></head>
+<body>
+<header><div class="logo">Sev<span>Blox</span></div><nav>
+<button onclick="go('home')">Главная</button><button onclick="go('games')">Игры</button><button onclick="go('profile')">Профиль</button><button class="primary" id="authNav" onclick="go('account')">Войти</button>
+</nav></header>
+<main>
+<section id="home">
+<div class="hero"><div class="kicker">ТВОЯ ИГРОВАЯ ВСЕЛЕННАЯ</div><h1>Добро пожаловать<br>в SevBlox!</h1><p>Выбирай игры, исследуй миры и создавай свой игровой профиль. Это обновлённая версия нашей платформы.</p><div class="actions"><button class="primary" onclick="go('games')">🎮 Играть</button><button onclick="go('account')">Создать профиль</button></div></div>
+<div class="panel"><h2>Что нового в версии 1.1?</h2><p class="muted">Кнопки навигации исправлены, добавлен рабочий профиль в этом браузере и первая мини-игра — лабиринт.</p></div>
+</section>
+<section id="games" class="hidden">
+<div class="head"><h2>Каталог игр</h2><input class="search" id="search" placeholder="🔎 Поиск игры" oninput="filterGames()"></div>
+<div class="grid" id="grid">
+<article class="game" data-name="Brookhaven"><div class="cover">🏡</div><div class="gamebody"><h3>Brookhaven</h3><div class="muted">Городские приключения</div><button onclick="launch('Brookhaven')">Играть</button></div></article>
+<article class="game" data-name="99 ночей в лесу"><div class="cover">🌲</div><div class="gamebody"><h3>99 ночей в лесу</h3><div class="muted">Исследуй таинственный лес</div><button onclick="launch('99 ночей в лесу')">Играть</button></div></article>
+<article class="game" data-name="Укради брейнрот"><div class="cover">🧠</div><div class="gamebody"><h3>Укради брейнрот</h3><div class="muted">Весёлые испытания</div><button onclick="launch('Укради брейнрот')">Играть</button></div></article>
+<article class="game" data-name="Лабиринт"><div class="cover">🌀</div><div class="gamebody"><h3>Лабиринт</h3><div class="muted">Найди выход!</div><button onclick="launch('Лабиринт')">Играть</button></div></article>
+<article class="game" data-name="Паркур"><div class="cover">🏃</div><div class="gamebody"><h3>Паркур</h3><div class="muted">Преодолевай препятствия</div><button onclick="launch('Паркур')">Играть</button></div></article>
+</div></section>
+<section id="profile" class="panel hidden"><h2>Мой профиль</h2><div class="profile"><div class="avatar" id="avatar">S</div><div><h3 id="profileName">Гость</h3><div class="muted">Профиль этого браузера</div></div></div><div class="field"><label>Имя игрока</label><input id="editName" type="text" maxlength="18" placeholder="Новое имя"></div><button class="primary" onclick="saveName()">Сохранить имя</button><button onclick="logout()">Выйти</button><div class="note">Профиль сохраняется только на этом устройстве. Это пока не общий аккаунт SevBlox.</div></section>
+<section id="account" class="panel hidden"><h2 id="accountTitle">Создать профиль</h2><div class="field"><label>Имя игрока</label><input id="username" type="text" maxlength="18" autocomplete="username" placeholder="Твоё имя"></div><div class="field"><label>Пароль</label><input id="password" type="password" autocomplete="new-password" placeholder="Пароль"></div><div class="actions"><button class="primary" onclick="createAccount()">Создать профиль</button><button onclick="login()">Войти</button></div><div class="note">Демонстрационный режим: профиль хранится только в этом браузере. Не используй здесь настоящий или важный пароль. Для настоящих аккаунтов, безопасного хранения паролей и входа с разных устройств нужен сервер.</div></section>
+<section id="play" class="panel hidden"><button onclick="go('games')">← К играм</button><h2 id="playTitle">Игра</h2><div id="playContent"></div></section>
+</main><footer>© 2026 SevBlox · Версия 1.1</footer><div id="toast"></div>
+<script>
+const ids=['home','games','profile','account','play'];let mazePos=0;
+function go(id){ids.forEach(x=>document.getElementById(x).classList.toggle('hidden',x!==id));window.scrollTo({top:0,behavior:'smooth'});}
+function toast(s){let t=document.getElementById('toast');t.textContent=s;t.style.display='block';setTimeout(()=>t.style.display='none',2400);}
+function filterGames(){let q=document.getElementById('search').value.toLowerCase();document.querySelectorAll('.game').forEach(x=>x.style.display=x.dataset.name.toLowerCase().includes(q)?'':'none');}
+function getUser(){try{return JSON.parse(localStorage.getItem('sevbloxUser')||'null')}catch(e){return null}}
+function refresh(){let u=getUser();document.getElementById('authNav').textContent=u?'Профиль':'Войти';document.getElementById('profileName').textContent=u?u.name:'Гость';document.getElementById('avatar').textContent=u?u.name[0].toUpperCase():'S';document.getElementById('editName').value=u?u.name:'';}
+function createAccount(){let n=document.getElementById('username').value.trim(),p=document.getElementById('password').value;if(n.length<3||p.length<4){toast('Имя — минимум 3 символа, пароль — минимум 4.');return;}localStorage.setItem('sevbloxUser',JSON.stringify({name:n,pass:p}));document.getElementById('password').value='';refresh();go('profile');toast('Профиль создан на этом устройстве!');}
+function login(){let n=document.getElementById('username').value.trim(),p=document.getElementById('password').value,u=getUser();if(!u||u.name!==n||u.pass!==p){toast('Профиль не найден или данные не совпадают. Создай профиль на этом устройстве.');return;}document.getElementById('password').value='';refresh();go('profile');toast('Ты вошёл!');}
+function saveName(){let n=document.getElementById('editName').value.trim(),u=getUser();if(!u){toast('Сначала создай профиль.');go('account');return;}if(n.length<3){toast('Имя должно быть не короче 3 символов.');return;}u.name=n;localStorage.setItem('sevbloxUser',JSON.stringify(u));refresh();toast('Имя обновлено!');}
+function logout(){localStorage.removeItem('sevbloxUser');refresh();go('home');toast('Ты вышел из профиля.');}
+const map=['P....','.##..','...#.','##...','....G'];
+function drawMaze(){let out='<p class="muted">Двигайся стрелками на экране. Дойди до ⭐, не проходя сквозь стены.</p><div class="maze">';for(let r=0;r<5;r++)for(let c=0;c<5;c++){let i=r*5+c,ch=map[r][c],cls=ch==='#'?'wall':ch==='G'?'goal':'';out+='<div class="cell '+cls+(mazePos===i?' player':'')+'">'+(mazePos===i?'🙂':ch==='#'?'':ch==='G'?'⭐':'')+'</div>';}out+='</div><div class="controls"><span></span><button onclick="move(-5)">⬆️</button><span></span><button onclick="move(-1)">⬅️</button><button onclick="resetMaze()">↻</button><button onclick="move(1)">➡️</button><span></span><button onclick="move(5)">⬇️</button><span></span></div>';document.getElementById('playContent').innerHTML=out;}
+function move(d){let next=mazePos+d;if(next<0||next>24||(d===1&&mazePos%5===4)||(d===-1&&mazePos%5===0))return;let r=Math.floor(next/5),c=next%5;if(map[r][c]==='#')return;mazePos=next;if(map[r][c]==='G'){drawMaze();toast('Ура! Ты нашёл выход! 🎉');return;}drawMaze();}
+function resetMaze(){mazePos=0;drawMaze();}
+function launch(name){go('play');document.getElementById('playTitle').textContent=name;if(name==='Лабиринт'){mazePos=0;drawMaze();}else{document.getElementById('playContent').innerHTML='<div style="font-size:54px">🚧</div><p>Эта игра пока в разработке. Кнопка работает, а полноценный игровой режим добавим следующим обновлением.</p><button class="primary" onclick="go(\\'games\\')">Вернуться к играм</button>';}}
+refresh();
+</script></body></html>
